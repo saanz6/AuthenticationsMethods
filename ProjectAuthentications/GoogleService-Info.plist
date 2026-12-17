@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyAVwGOALmAMkHyeYhB9YL2-TLJIRUz22ig</string>
+	<string>AIzaSyA2SY04nhqLEgleXblSA16r6p1Yk4BWAXA</string>
 	<key>GCM_SENDER_ID</key>
-	<string>508894670378</string>
+	<string>456870520407</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>saanz.ProjectLessonEightAutentication</string>
+	<string>saanz.ProjectAuthentications</string>
 	<key>PROJECT_ID</key>
-	<string>authenticationprojectioslesson</string>
+	<string>autenticationsprojects</string>
 	<key>STORAGE_BUCKET</key>
-	<string>authenticationprojectioslesson.firebasestorage.app</string>
+	<string>autenticationsprojects.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:508894670378:ios:b9f4c4f20e20164ab85d53</string>
+	<string>1:456870520407:ios:f09f66117f6a26fb006512</string>
 </dict>
 </plist>

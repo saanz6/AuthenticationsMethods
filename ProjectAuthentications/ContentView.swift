@@ -13,13 +13,19 @@ struct ContentView: View {
     @State private var email: String = ""
     @State private var password: String = ""
     @State private var status: String = ""
+    @State private var isAuthenticated: Bool = false
+    @State private var authHandle: AuthStateDidChangeListenerHandle?
     var body: some View {
         VStack(alignment: .center) {
             Text("Авторизация")
                 .font(.title)
-            
                 .padding(.top, 15)
             
+            if isAuthenticated {
+                Text("Авторизован")
+            } else {
+                Text("Не авторизован")
+            }
             
             VStack {
                 Text("Email")
@@ -27,7 +33,8 @@ struct ContentView: View {
                     .padding(.top, 15)
                 TextField("", text: $email, prompt: Text("Введите email").foregroundColor(.black.opacity(0.5)))
                     .padding(.leading, 15)
-                    .frame(width: .infinity, height: 50)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 50)
                     .cornerRadius(35)
                     .overlay {
                         RoundedRectangle(cornerRadius: 35)
@@ -39,7 +46,8 @@ struct ContentView: View {
                     .padding(.top, 15)
                 SecureField("Введите пароль", text: $password, prompt: Text("Введите пароль").foregroundColor(.black.opacity(0.5)))
                     .padding(.leading, 15)
-                    .frame(width: .infinity, height: 50)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 50)
                     .cornerRadius(35)
                     .overlay {
                         RoundedRectangle(cornerRadius: 35)
@@ -91,7 +99,8 @@ struct ContentView: View {
             } .padding(.top, 30)
             
             Text(status)
-        }
+        } .onAppear(perform: checkAuthState)
+            .onDisappear(perform: removeAuthState)
         .padding()
     }
     
@@ -144,8 +153,33 @@ struct ContentView: View {
             status = "Нет текущего пользователя"
         }
     }
+    func checkAuthState() {
+        guard authHandle == nil else {
+            return }
+        authHandle = Auth.auth().addStateDidChangeListener { auth, user in
+            if let user {
+                print("Пользователь авторизован")
+                print(user.uid)
+                isAuthenticated = true
+            } else {
+                print("Пользователь не авторизован")
+                isAuthenticated = false
+            }
+        }
+    }
+    func removeAuthState() {
+        if let authHandle {
+            Auth.auth().removeStateDidChangeListener(authHandle)
+            self.authHandle = nil
+        }
+    }
 }
 
+struct HomeView: View {
+    var body: some View {
+        Text("Home")
+    }
+}
 
 #Preview {
     ContentView()
